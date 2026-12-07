@@ -38,21 +38,9 @@ DIFFICULTY_LABELS = {
 }
 
 # -----------------------------
-# 型
+# 型（同時に複数の人が開いてもキャッシュが壊れないよう、別モジュールに置いている）
 # -----------------------------
-@dataclass
-class RoleOption:
-    groups: List[str]
-    weight: float = 1.0
-
-
-@dataclass
-class MenuItem:
-    id: int
-    name: str
-    genre: str
-    difficulty: int
-    role_options: List[RoleOption]
+from models import MenuItem, RoleOption
 
 
 # -----------------------------
